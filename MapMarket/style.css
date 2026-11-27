@@ -19,6 +19,7 @@ body {
     font-family: 'Poppins', sans-serif;
     position: relative;
     overflow-x: hidden;
+    margin-top: auto;
 }
 
 /* CABEÇALHO - LOGO ACIMA DA CAIXA */
@@ -70,6 +71,7 @@ main {
     color: white;
     box-shadow: 0 15px 35px rgba(0,0,0,0.2);
     overflow: hidden;
+    margin-top: ;
 }
 
 /* CONTEÚDO */
@@ -1087,3 +1089,353 @@ header.cabecalho .barra-pesquisa {
     gap: 30px;
 }
 
+
+.como-usar {
+  font-family: Arial, sans-serif;
+  padding: 65px 7%;
+  color: #193b2e;
+}
+
+/* INTRODUÇÃO */
+
+.intro {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 85px;
+  color:  #34516e ;
+}
+
+.tag {
+  display: inline-block;
+  color: #16815a;
+  background: #e4f2e9;
+  padding: 8px 15px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.intro h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  margin: 20px 0 12px;
+  letter-spacing: -2px;
+  color: #34516e;
+   font-family: 'Poppins', sans-serif;
+}
+
+.intro p {
+  color: white;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #77847c;
+   font-family: 'Poppins', sans-serif;
+}
+
+/* TÍTULO DOS PASSOS */
+
+.steps-header {
+  margin-bottom: 30px;
+   font-family: 'Poppins', sans-serif;
+   color: #34516e;
+}
+
+.steps-header span {
+  font-size: 11px;
+  color: #16815a;
+  font-weight: bold;
+  letter-spacing: 2px;
+   font-family: 'Poppins', sans-serif;
+}
+
+.steps-header h2 {
+  font-size: 30px;
+  margin: 10px 0;
+   font-family: 'Poppins', sans-serif;
+   color: #34516e;
+}
+
+.steps-header p {
+  color: #77847c;
+   font-family: 'Poppins', sans-serif;
+}
+
+/* CARDS */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+   font-family: 'Poppins', sans-serif;
+   color:#34516e;
+}
+
+.step-card {
+  background: white;
+  padding: 27px 22px;
+  border: 1px solid #e9eeea;
+  border-radius: 18px;
+  transition: 0.3s;
+}
+
+.step-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 30px #193b2e12;
+}
+
+.step-icon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8f3ec;
+  color: #34516e;
+  border-radius: 14px;
+  font-size: 29px;
+  margin-bottom: 25px;
+}
+
+.step-number {
+  font-size: 12px;
+  color:#34516e;
+  font-weight: bold;
+   font-family: 'Poppins', sans-serif;
+}
+
+.step-card h3 {
+  font-size: 17px;
+  margin: 12px 0;
+  color: #34516e;
+   font-family: 'Poppins', sans-serif;
+
+}
+
+.step-card p {
+  color: #77847c;
+  font-size: 13px;
+  line-height: 1.7;
+   font-family: 'Poppins', sans-serif;
+}
+
+/* DEMONSTRAÇÃO */
+
+.example {
+  background: white;
+  border-radius: 25px;
+  padding: 35px;
+  margin-top: 85px;
+  border: 1px solid #e9eeea;
+}
+
+.example-text h2 {
+  font-size: 28px;
+  margin-bottom: 8px;
+   font-family: 'Poppins', sans-serif;
+   color:#34516e;
+}
+
+.example-text p {
+  color: #77847c;
+   font-family: 'Poppins', sans-serif;
+}
+
+.product-demo {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 25px;
+  background: #f7f9f7;
+  border-radius: 18px;
+  margin-top: 30px;
+}
+
+.product-image {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #e8f3ec;
+  border-radius: 15px;
+  font-size: 10px;
+  overflow: hidden;
+   width: 60%;
+  height: 60%;
+}
+
+.product-info h3 {
+  font-size: 17px;
+   font-family: 'Poppins', sans-serif;
+   color: #34516e;
+}
+
+.product-info h2 {
+  color: #34516e;
+  font-family: 'Poppins', sans-serif;
+  margin: 10px 0;
+}
+
+.available {
+  color: #34516e;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.product-info p {
+  color: #34516e;
+  font-size: 13px;
+   font-family: 'Poppins', sans-serif;
+
+}
+
+/* MAPA ILUSTRATIVO */
+
+.route-demo {
+  margin-top: 25px;
+  padding: 20px;
+  background: #f7f9f7;
+  border-radius: 18px;
+
+}
+
+.route-title {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.route-title h3 {
+  font-size: 16px;
+   font-family: 'Poppins', sans-serif;
+    color: #34516e;
+
+}
+
+.route-title p {
+  font-size: 13px;
+  font-family: 'Poppins', sans-serif;
+  color: #34516e;
+}
+
+.route-map {
+  position: relative;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 8px;
+  margin-top: 25px;
+  padding: 35px 10px;
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.aisle {
+  background: #e9eeea;
+  color: #718078;
+  padding: 25px 10px;
+  border-radius: 7px;
+  font-size: 9px;
+  writing-mode: vertical-rl;
+  min-height: 90px;
+}
+
+.aisle.active {
+  background: #d9f0e2;
+  color: #16815a;
+  font-weight: bold;
+}
+
+.route-line {
+  position: absolute;
+  color: #16815a;
+  font-size: 20px;
+  top: 10px;
+  left: 15%;
+}
+
+.destination {
+  position: absolute;
+  right: 8%;
+  bottom: 10px;
+}
+
+/* FINAL */
+
+.final-message {
+  background: #ffab50;
+  color: white;
+  padding: 45px 25px;
+  border-radius: 22px;
+  text-align: center;
+  margin-top: 50px;
+  font-size: 50px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.final-message h2 {
+  font-size: 26px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.final-message p {
+  color: white;
+  font-size: 14px;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .como-usar {
+    .como-usar {
+    font-family: 'Poppins', sans-serif;
+}
+  }
+
+  .intro {
+    margin-bottom: 55px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .example {
+    padding: 20px;
+    margin-top: 55px;
+  }
+
+  .product-demo {
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .product-image {
+    width: 75px;
+    height: 75px;
+    font-size: 35px;
+    flex-shrink: 0;
+  }
+
+  .route-map {
+    gap: 5px;
+  }
+
+  .aisle {
+    font-size: 7px;
+    padding: 20px 7px;
+  }
+
+  .final-message h2 {
+    font-size: 21px;
+  }
+}
