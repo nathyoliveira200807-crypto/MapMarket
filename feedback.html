@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <link
+    rel="stylesheet"
+    href="[cdnjs.cloudflare.com](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css)"
+>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - Map Market</title>
+
+    <!-- Use o mesmo arquivo CSS do restante do site -->
+ 
+
+    <!-- Ícones Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="[cdnjs.cloudflare.com](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css)"
+    >
+
+    <style>
+    :root {
+    --verde: #34516e;
+    --verde-escuro: #24394d;
+    --azul-escuro: #34516e;
+    --azul-claro: #75baff;
+    --amarelo: #ff8c24;
+    --verde-claro: #e6f3ff;
+    --texto: #243028;
+    --cinza: #66736b;
+    --borda: #dbe5de;
+    --fundo: #75baff;
+    --branco: #ffffff;
+    --erro: #b42318;
+}
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            color: var(--texto);
+            background: var(--fundo);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .cabecalho-feedback {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            padding: 18px 6%;
+            color: var(--branco);
+            background: var(--verde);
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.13);
+        }
+
+        .logo-feedback {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--branco);
+            text-decoration: none;
+        }
+
+        .logo-feedback i {
+            font-size: 28px;
+        }
+
+        .logo-feedback h2 {
+            margin: 0;
+            white-space: nowrap;
+        }
+
+        .menu-feedback {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .menu-feedback a {
+            color: var(--branco);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .menu-feedback a:hover,
+        .menu-feedback a.ativo {
+            color: #ffe18b;
+        }
+
+        .hero-feedback {
+            padding: 58px 20px 100px;
+            color: var(--branco);
+            text-align: center;
+            background:
+                linear-gradient(rgba(15, 101, 45, 0.9), rgba(22, 128, 58, 0.92)),
+                radial-gradient(circle at top right, #5ed47e, transparent 50%);
+        }
+
+        .hero-feedback i {
+            margin-bottom: 15px;
+            font-size: 44px;
+            color: #ffe18b;
+        }
+        
+        .hero-feedback h1 {
+            margin: 0 0 12px;
+            font-size: clamp(30px, 5vw, 48px);
+        }
+
+        .hero-feedback p {
+            max-width: 680px;
+            margin: 0 auto;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .conteudo-feedback {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.7fr);
+            gap: 25px;
+            width: min(1050px, calc(100% - 32px));
+            margin: -60px auto 50px;
+        }
+
+        .cartao-feedback,
+        .cartao-lateral {
+            padding: 30px;
+            background: var(--branco);
+            border: 1px solid var(--borda);
+            border-radius: 18px;
+            box-shadow: 0 10px 35px rgba(21, 64, 36, 0.1);
+        }
+
+        .cartao-feedback h2,
+        .cartao-lateral h2 {
+            margin-top: 0;
+        }
+
+        .texto-apoio {
+            margin-top: -5px;
+            margin-bottom: 25px;
+            color: var(--cinza);
+            line-height: 1.5;
+        }
+
+        .grupo-campo {
+            margin-bottom: 22px;
+        }
+
+        .grupo-campo label,
+        .titulo-campo {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .obrigatorio {
+            color: var(--erro);
+        }
+
+        .grupo-campo input,
+        .grupo-campo select,
+        .grupo-campo textarea {
+            width: 100%;
+            padding: 13px 14px;
+            color: var(--texto);
+            background: var(--branco);
+            border: 1px solid #cbd8ce;
+            border-radius: 10px;
+            font: inherit;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .grupo-campo input:focus,
+        .grupo-campo select:focus,
+        .grupo-campo textarea:focus {
+            border-color: var(--verde);
+            box-shadow: 0 0 0 3px rgba(22, 128, 58, 0.13);
+        }
+
+        .grupo-campo textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .linha-campos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .avaliacao-estrelas {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 7px;
+        }
+
+        .avaliacao-estrelas input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .avaliacao-estrelas label {
+            margin: 0;
+            color: #ccd3ce;
+            font-size: 36px;
+            cursor: pointer;
+            transition: color 0.15s, transform 0.15s;
+        }
+
+        .avaliacao-estrelas label:hover {
+            transform: scale(1.08);
+        }
+
+        .avaliacao-estrelas label:hover,
+        .avaliacao-estrelas label:hover ~ label,
+        .avaliacao-estrelas input:checked ~ label {
+            color: var(--amarelo);
+        }
+
+        .contador {
+            display: block;
+            margin-top: 7px;
+            color: var(--cinza);
+            text-align: right;
+            font-size: 13px;
+        }
+
+        .opcao-anonima {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 22px;
+            color: var(--cinza);
+        }
+
+        .opcao-anonima input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--verde);
+        }
+
+        .botao-enviar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            width: 100%;
+            padding: 14px 20px;
+            color: var(--branco);
+            background: var(--verde);
+            border: 0;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .botao-enviar:hover {
+            background: var(--verde-escuro);
+            transform: translateY(-1px);
+        }
+
+        .mensagem {
+            display: none;
+            margin-top: 18px;
+            padding: 14px;
+            border-radius: 10px;
+            line-height: 1.5;
+        }
+
+        .mensagem.sucesso {
+            display: block;
+            color: #135f2c;
+            background: var(--verde-claro);
+            border: 1px solid #acd8b7;
+        }
+
+        .mensagem.erro {
+            display: block;
+            color: var(--erro);
+            background: #fff1f0;
+            border: 1px solid #f2b8b5;
+        }
+
+        .vantagem {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            margin: 22px 0;
+        }
+
+        .vantagem i {
+            width: 42px;
+            min-width: 42px;
+            height: 42px;
+            padding-top: 12px;
+            color: var(--verde);
+            background: var(--verde-claro);
+            border-radius: 50%;
+            text-align: center;
+        }
+
+        .vantagem h3 {
+            margin: 0 0 5px;
+            font-size: 16px;
+        }
+
+        .vantagem p {
+            margin: 0;
+            color: var(--cinza);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .aviso-privacidade {
+            margin-top: 26px;
+            padding: 15px;
+            color: #47544c;
+            background: #f7faf8;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .rodape-feedback {
+            padding: 24px;
+            color: #dcece1;
+            background: #123a20;
+            text-align: center;
+        }
+
+        @media (max-width: 800px) {
+            .cabecalho-feedback {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .menu-feedback {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .conteudo-feedback {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .linha-campos {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .cartao-feedback,
+            .cartao-lateral {
+                padding: 22px 18px;
+            }
+
+            .hero-feedback {
+                padding-top: 42px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="cabecalho-feedback">
+        <a class="logo-feedback" href="index.html">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <h2>Map Market</h2>
+        </a>
+
+        <nav class="menu-feedback" aria-label="Navegação principal">
+            <a href="index.html">Início</a>
+            <a href="ajuda.html">Como usar</a>
+            <a href="mapa.html">Mapa</a>
+            <a href="feedback.html" class="ativo">Feedback</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-feedback">
+            <i class="fa-solid fa-comment-dots"></i>
+            <h1>Sua opinião é importante</h1>
+            <p>
+                Conte como foi sua experiência ao procurar produtos e usar o
+                mapa da loja. Seu feedback ajuda a melhorar o Map Market.
+            </p>
+        </section>
+
+        <div class="conteudo-feedback">
+            <section class="cartao-feedback">
+                <h2>Envie seu feedback</h2>
+                <p class="texto-apoio">
+                    Os campos marcados com <span class="obrigatorio">*</span>
+                    são obrigatórios.
+                </p>
+
+                <form id="formFeedback" novalidate>
+                    <div class="grupo-campo">
+                        <span class="titulo-campo">
+                            Como você avalia sua experiência?
+                            <span class="obrigatorio">*</span>
+                        </span>
+
+                        <div class="avaliacao-estrelas" aria-label="Avaliação">
+                            <input type="radio" id="estrela5" name="nota" value="5">
+                            <label for="estrela5" title="Excelente">
+                                <i class="fa-solid fa-star"></i>
+                            </label>
+
+                            <input type="radio" id="estrela4" name="nota" value="4">
+                            <label for="estrela4" title="Muito boa">
+                                <i class="fa-solid fa-star"></i>
+                            </label>
+
+                            <input type="radio" id="estrela3" name="nota" value="3">
+                            <label for="estrela3" title="Boa">
+                                <i class="fa-solid fa-star"></i>
+                            </label>
+
+                            <input type="radio" id="estrela2" name="nota" value="2">
+                            <label for="estrela2" title="Regular">
+                                <i class="fa-solid fa-star"></i>
+                            </label>
+
+                            <input type="radio" id="estrela1" name="nota" value="1">
+                            <label for="estrela1" title="Ruim">
+                                <i class="fa-solid fa-star"></i>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="linha-campos">
+                        <div class="grupo-campo">
+                            <label for="nome">Nome</label>
+                            <input
+                                type="text"
+                                id="nome"
+                                name="nome"
+                                maxlength="80"
+                                placeholder="Como podemos chamar você?"
+                            >
+                        </div>
+
+                        <div class="grupo-campo">
+                            <label for="email">E-mail</label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                maxlength="120"
+                                placeholder="seuemail@exemplo.com"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="tipo">
+                            Sobre o que deseja falar?
+                            <span class="obrigatorio">*</span>
+                        </label>
+
+                        <select id="tipo" name="tipo" required>
+                            <option value="">Selecione uma opção</option>
+                            <option value="busca">Busca de produtos</option>
+                            <option value="mapa">Mapa e localização</option>
+                            <option value="estoque">Informação de estoque</option>
+                            <option value="precos">Preços dos produtos</option>
+                            <option value="acessibilidade">Acessibilidade</option>
+                            <option value="sugestao">Sugestão de melhoria</option>
+                            <option value="erro">Relatar um erro</option>
+                            <option value="outro">Outro assunto</option>
+                        </select>
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="mensagem">
+                            Conte sua experiência
+                            <span class="obrigatorio">*</span>
+                        </label>
+
+                        <textarea
+                            id="mensagem"
+                            name="mensagem"
+                            maxlength="800"
+                            placeholder="O produto foi fácil de encontrar? O mapa levou você ao local correto?"
+                            required
+                        ></textarea>
+
+                        <span class="contador">
+                            <span id="totalCaracteres">0</span>/800
+                        </span>
+                    </div>
+
+                    <label class="opcao-anonima">
+                        <input type="checkbox" id="anonimo" name="anonimo">
+                        Quero enviar este feedback de forma anônima
+                    </label>
+
+                    <button type="submit" class="botao-enviar">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        Enviar feedback
+                    </button>
+
+                    <div
+                        id="respostaFormulario"
+                        class="mensagem"
+                        role="alert"
+                        aria-live="polite"
+                    ></div>
+                </form>
+            </section>
+
+            <aside class="cartao-lateral">
+                <h2>Ajude-nos a melhorar</h2>
+
+                <div class="vantagem">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <div>
+                        <h3>Busca mais eficiente</h3>
+                        <p>
+                            Conte se encontrou facilmente o produto desejado.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="vantagem">
+                    <i class="fa-solid fa-route"></i>
+                    <div>
+                        <h3>Rotas mais claras</h3>
+                        <p>
+                            Avise se o mapa levou você ao corredor correto.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="vantagem">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    <div>
+                        <h3>Estoque atualizado</h3>
+                        <p>
+                            Informe quando a disponibilidade não corresponder
+                            ao que encontrou na loja.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="aviso-privacidade">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Seus dados serão utilizados somente para analisar e responder
+                    ao feedback enviado.
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="rodape-feedback">
+        <p>&copy; <span id="anoAtual"></span> Map Market</p>
+    </footer>
+
+    <script>
+        const formulario = document.getElementById("formFeedback");
+        const campoMensagem = document.getElementById("mensagem");
+        const totalCaracteres = document.getElementById("totalCaracteres");
+        const resposta = document.getElementById("respostaFormulario");
+        const campoAnonimo = document.getElementById("anonimo");
+        const campoNome = document.getElementById("nome");
+        const campoEmail = document.getElementById("email");
+
+        document.getElementById("anoAtual").textContent =
+            new Date().getFullYear();
+
+        campoMensagem.addEventListener("input", function () {
+            totalCaracteres.textContent = campoMensagem.value.length;
+        });
+
+        campoAnonimo.addEventListener("change", function () {
+            campoNome.disabled = campoAnonimo.checked;
+            campoEmail.disabled = campoAnonimo.checked;
+
+            if (campoAnonimo.checked) {
+                campoNome.value = "";
+                campoEmail.value = "";
+            }
+        });
+
+        formulario.addEventListener("submit", function (evento) {
+            evento.preventDefault();
+
+            const nota = document.querySelector(
+                'input[name="nota"]:checked'
+            );
+
+            const tipo = document.getElementById("tipo").value;
+            const mensagem = campoMensagem.value.trim();
+            const email = campoEmail.value.trim();
+
+            resposta.className = "mensagem";
+            resposta.textContent = "";
+
+            if (!nota) {
+                mostrarErro("Selecione uma nota de 1 a 5 estrelas.");
+                return;
+            }
+
+            if (!tipo) {
+                mostrarErro("Selecione o assunto do feedback.");
+                return;
+            }
+
+            if (mensagem.length < 10) {
+                mostrarErro(
+                    "Escreva uma mensagem com pelo menos 10 caracteres."
+                );
+                return;
+            }
+
+            if (
+                !campoAnonimo.checked &&
+                email &&
+                !validarEmail(email)
+            ) {
+                mostrarErro("Digite um endereço de e-mail válido.");
+                return;
+            }
+
+            const feedback = {
+                nota: Number(nota.value),
+                nome: campoAnonimo.checked
+                    ? "Anônimo"
+                    : campoNome.value.trim() || "Não informado",
+                email: campoAnonimo.checked
+                    ? ""
+                    : campoEmail.value.trim(),
+                tipo: tipo,
+                mensagem: mensagem,
+                anonimo: campoAnonimo.checked,
+                data: new Date().toISOString()
+            };
+
+            salvarFeedbackLocalmente(feedback);
+
+            resposta.className = "mensagem sucesso";
+            resposta.innerHTML =
+                '<i class="fa-solid fa-circle-check"></i> ' +
+                "Feedback enviado com sucesso. Obrigado por ajudar " +
+                "a melhorar o Map Market!";
+
+            formulario.reset();
+            campoNome.disabled = false;
+            campoEmail.disabled = false;
+            totalCaracteres.textContent = "0";
+        });
+
+        function mostrarErro(texto) {
+            resposta.className = "mensagem erro";
+            resposta.innerHTML =
+                '<i class="fa-solid fa-circle-exclamation"></i> ' + texto;
+        }
+
+        function validarEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        function salvarFeedbackLocalmente(feedback) {
+            const feedbacks =
+                JSON.parse(localStorage.getItem("feedbacksMapMarket")) || [];
+
+            feedbacks.push(feedback);
+
+            localStorage.setItem(
+                "feedbacksMapMarket",
+                JSON.stringify(feedbacks)
+            );
+        }
+    </script>
+</body>
+</html>
